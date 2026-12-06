@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Profil Pengembang | PANCANOVA Team</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { --paper:#f5f4ef; --ink:#171714; --blue:#4e60f5; --lime:#caff59; --lilac:#ca82f5; --sky:#c4edf5; --muted:#55554e; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:92px }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; overflow-x:hidden }
+    a { color:inherit }
+    .wrap { width:min(1180px,calc(100% - 48px)); margin-inline:auto }
+    .site-header { position:sticky; top:0; z-index:10; min-height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 max(24px,calc((100vw - 1180px)/2)); background:rgba(245,244,239,.86); border-bottom:1px solid rgba(23,23,20,.07); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
+    .brand { display:flex; align-items:center; gap:10px; font:800 17px Manrope,sans-serif; letter-spacing:-.6px; text-decoration:none; white-space:nowrap }
+    .brand-logo { display:block; width:40px; height:40px; flex:none; object-fit:contain; border-radius:50% }
+    nav { display:flex; gap:7px; align-items:center }
+    nav a { padding:10px 14px; border-radius:99px; text-decoration:none; font-size:16px; font-weight:700; transition:background .2s,color .2s }
+    nav a:hover,nav a.active { color:white; background:var(--blue) }
+    .profile-hero { position:relative; overflow:hidden; padding:62px 0 38px }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:99px; background:var(--lime); font-size:15px; font-weight:800; transform:rotate(-2deg); margin-bottom:17px }
+    h1,h2,h3 { font-family:Manrope,sans-serif }
+    .profile-hero h1 { position:relative; z-index:1; max-width:780px; margin:0 0 15px; font-size:clamp(46px,7vw,78px); line-height:.96; letter-spacing:-.08em }
+    .profile-hero h1 em { color:var(--blue); font-style:normal }
+    .profile-hero p { position:relative; z-index:1; margin:0; max-width:690px; color:#484841; font-size:18px; line-height:1.65 }
+    .hero-star { position:absolute; right:12px; top:45px; color:var(--lime); font-size:132px; line-height:1; text-shadow:4px 4px 0 var(--blue); transform:rotate(12deg) }
+    .institution { display:grid; grid-template-columns:82px 1fr; align-items:center; gap:19px; padding:21px 24px; margin:0 auto 48px; border-radius:25px; background:var(--blue); color:white; box-shadow:0 8px 0 rgba(37,55,201,.16) }
+    .institution-mark { display:grid; place-items:center; width:74px; height:74px; border-radius:22px; color:var(--ink); background:transparent; font-size:36px; overflow:hidden }
+    .institution-mark img { display:block; width:100%; height:100%; object-fit:contain; border:0; border-radius:50%; background:transparent }
+    .institution-lines { display:grid; gap:4px; font-size:16px; line-height:1.4; font-weight:700 }
+    .institution-lines span:last-child { font-size:18px; font-weight:800 }
+    .team-section { padding:0 0 47px; scroll-margin-top:92px }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:19px }
+    .section-heading h2 { margin:0; font-size:clamp(28px,3.7vw,38px); line-height:1.05; letter-spacing:-.065em }
+    .section-heading p { max-width:470px; margin:0; color:var(--muted); font-size:16px; line-height:1.5 }
+    .people-grid { display:grid; gap:15px }
+    .people-grid.mentor-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .people-grid.member-grid { grid-template-columns:repeat(5,minmax(0,1fr)) }
+    .people-grid.faculty-grid { grid-template-columns:minmax(0,1fr) }
+    .people-grid.mentor-grid,
+    .people-grid.member-grid { align-items:start }
+    .person-card { min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:19px; border-radius:23px; background:white; border:1px solid rgba(23,23,20,.07); box-shadow:0 5px 0 rgba(23,23,20,.045); transition:transform .28s ease,box-shadow .28s ease; opacity:0; transform:translateY(14px); transition-delay:var(--reveal-delay,0ms) }
+    .person-card.in-view { opacity:1; transform:translateY(0) }
+    .person-card:hover { transform:translateY(-4px); box-shadow:0 13px 25px rgba(23,23,20,.11) }
+    .person-avatar { width:100%; max-width:200px; height:auto; aspect-ratio:3/4; display:grid; place-items:center; flex:none; margin:0 auto 17px; border-radius:25px; border:3px solid white; box-shadow:0 0 0 1px rgba(23,23,20,.09); color:var(--ink); font:800 32px Manrope,sans-serif; background:var(--lime); overflow:hidden }
+    .people-grid.mentor-grid .person-avatar,
+    .people-grid.member-grid .person-avatar { width:100%; max-width:200px; aspect-ratio:3/4; border-radius:25px }
+    .person-avatar img { display:block; width:100%; height:100%; object-fit:cover }
+    .person-info { min-width:0; width:100%; display:flex; flex:1; flex-direction:column }
+    .person-info h3 { margin:0 0 9px; font-size:18px; line-height:1.25; letter-spacing:-.035em; overflow-wrap:anywhere }
+    .people-grid.mentor-grid .person-info h3 { min-height:2.5em }
+    .people-grid.member-grid .person-info h3 { min-height:2.5em }
+    .role-pill { display:inline-flex; align-self:flex-start; align-items:center; max-width:100%; margin:0 0 11px; padding:5px 10px; border-radius:99px; color:#25251f; background:var(--lime); font-size:13px; font-weight:800; line-height:1.3; overflow-wrap:anywhere }
+    .person-note { margin:0; color:#585850; font-size:15px; line-height:1.45; overflow-wrap:anywhere }
+    .email-link { display:inline-grid; place-items:center; width:36px; height:36px; margin-top:13px; border-radius:50%; color:white; background:var(--blue); transition:transform .2s,background .2s }
+    .email-link:hover { transform:translateY(-2px); background:#3346dc }
+    .email-link svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+    .person-card.featured { display:grid; grid-template-columns:280px 1fr; align-items:center; gap:32px; padding:30px 34px }
+    .person-card.featured .person-avatar { width:260px; max-width:100%; height:auto; aspect-ratio:3/4; margin:0; border-radius:22px; font-size:38px }
+    .person-card.featured .person-info h3 { font-size:23px }
+    .person-dropdown { width:100%; margin-top:auto; padding-top:11px; border-top:1px solid #e5e4dc }
+    .person-dropdown summary { display:flex; align-items:center; justify-content:flex-start; gap:8px; cursor:pointer; list-style:none; font-size:15px; font-weight:800 }
+    .person-dropdown summary::-webkit-details-marker { display:none }
+    .person-dropdown summary:after { content:'↓'; display:grid; place-items:center; width:25px; height:25px; flex:none; border-radius:50%; background:var(--lime); font-size:16px; line-height:1; transition:transform .2s ease }
+    .person-dropdown[open] summary:after { transform:rotate(180deg) }
+    .person-dropdown dl { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:8px; row-gap:6px; margin:12px 0 0; font-size:15px; line-height:1.5 }
+    .person-dropdown dt { color:#61615a; font-weight:700 }
+    .person-dropdown dd { min-width:0; margin:0; overflow-wrap:anywhere }
+    .person-dropdown a { color:var(--blue); font-weight:700 }
+    .person-card.member-card .person-avatar { width:min(200px,calc(100% + 14px)); max-width:none; margin-left:-7px; margin-right:-7px }
+    .person-card.member-card { min-height:500px }
+    .group-photo { display:grid; grid-template-columns:1fr; gap:15px; margin-bottom:30px; padding:22px; border-radius:25px; background:white; box-shadow:0 5px 0 rgba(23,23,20,.045) }
+    .group-photo-frame { width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:20px; background:#e5e7ff; border:2px solid rgba(78,96,245,.18) }
+    .group-photo-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center 52% }
+    .group-photo-copy { text-align:center }
+    .group-photo-copy h2 { margin:0; font-size:28px; line-height:1.08; letter-spacing:-.06em }
+    .back-home-wrap { padding:0 0 70px; text-align:center }
+    .back-home { display:inline-flex; align-items:center; gap:11px; padding:14px 21px; border-radius:99px; background:var(--blue); color:white; font-size:16px; font-weight:800; text-decoration:none; box-shadow:0 6px 0 #2537c9; transition:transform .2s,box-shadow .2s }
+    .back-home:hover { transform:translateY(3px); box-shadow:0 3px 0 #2537c9 }
+    .back-home span { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:var(--lime); color:var(--ink) }
+    footer { padding:20px 0; background:var(--ink); color:white; font-size:14px }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:15px }
+    .credit { font-weight:700 }
+    .copyright { opacity:.72 }
+    .back-top { position:fixed; z-index:8; right:calc(24px + env(safe-area-inset-right)); bottom:calc(24px + env(safe-area-inset-bottom)); display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:11px 17px; border:0; border-radius:99px; background:var(--lime); color:var(--ink); font-size:16px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 5px 18px rgba(23,23,20,.18); opacity:0; visibility:hidden; pointer-events:none; transform:translateY(12px); transition:opacity .25s ease,transform .25s ease,visibility .25s }
+    .back-top.visible { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) }
+    .back-top:focus-visible,.back-home:focus-visible,.email-link:focus-visible,a:focus-visible { outline:3px solid var(--ink); outline-offset:4px }
+    .back-top svg { width:19px; height:19px; stroke:currentColor; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .reveal { opacity:0; transform:translateY(14px); transition:opacity .5s ease,transform .5s ease }
+    .reveal.in-view { opacity:1; transform:translateY(0) }
+    .person-card.reveal { transition-delay:var(--reveal-delay,0ms) }
+    .person-card.reveal:hover { transform:translateY(-4px) }
+    @media(max-width:1000px) {
+      .people-grid.mentor-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .people-grid.member-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    }
+    @media(max-width:680px) {
+      .wrap { width:min(100% - 32px,560px) }
+      .site-header { min-height:70px; flex-wrap:wrap; row-gap:5px; padding:9px 16px }
+      .brand { font-size:14px; gap:8px }
+      .brand-logo { width:34px; height:34px }
+      nav { width:100%; justify-content:center; flex-wrap:wrap; gap:1px }
+      nav a { padding:8px 9px; font-size:14px }
+      .profile-hero { padding:42px 0 28px }
+      .profile-hero p { font-size:16px }
+      .hero-star { right:0; top:36px; font-size:85px; opacity:.75 }
+      .institution { grid-template-columns:58px 1fr; gap:13px; padding:17px; border-radius:21px; margin-bottom:39px }
+      .institution-mark { width:55px; height:55px; border-radius:17px; font-size:28px }
+      .institution-lines { font-size:14px }
+      .institution-lines span:last-child { font-size:16px }
+      .team-section { padding-bottom:37px }
+      .section-heading { display:block }
+      .section-heading p { margin-top:9px }
+      .people-grid.mentor-grid { grid-template-columns:1fr }
+      .people-grid.member-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px }
+      .person-card { padding:15px; border-radius:19px }
+      .person-avatar { max-width:180px; border-radius:22px; font-size:30px }
+      .people-grid.mentor-grid .person-avatar,
+      .people-grid.member-grid .person-avatar { max-width:180px; border-radius:22px }
+      .person-card.member-card .person-avatar { width:min(180px,calc(100% + 14px)); max-width:none }
+      .person-info h3 { font-size:16px }
+      .people-grid.member-grid .person-info h3 { min-height:2.5em }
+      .person-note { font-size:14px }
+      .role-pill { font-size:12px; white-space:normal }
+      .people-grid.faculty-grid { grid-template-columns:1fr }
+      .person-card.featured { grid-template-columns:170px 1fr; gap:15px; padding:17px }
+      .person-card.featured .person-avatar { width:160px; height:auto; aspect-ratio:3/4; border-radius:19px; font-size:31px }
+      .person-card.featured .person-info h3 { font-size:19px }
+      .group-photo { grid-template-columns:1fr; gap:14px; padding:16px; border-radius:21px }
+      .group-photo-copy h2 { font-size:24px }
+      .back-home-wrap { padding-bottom:52px }
+      footer .wrap { align-items:flex-start; flex-direction:column; gap:6px }
+      .back-top { right:calc(24px + env(safe-area-inset-right)); bottom:calc(24px + env(safe-area-inset-bottom)); width:50px; height:50px; min-height:50px; padding:0 }
+      .back-top-label { display:none }
+    }
+    @media(max-width:390px) {
+      .site-header { padding-inline:10px }
+      .brand { font-size:13px }
+      nav a { padding:7px; font-size:13px }
+      .person-card.featured { grid-template-columns:minmax(125px,42%) 1fr; gap:12px; padding:14px }
+      .person-card.featured .person-avatar { width:100%; border-radius:17px }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important }
+      .reveal,.person-card { opacity:1; transform:none }
+    }
+  </style>
+</head>
+<body id="atas">
+  <header class="site-header">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo-um.png" alt=""> Universitas Negeri Malang</a>
+    <nav aria-label="Navigasi utama"><a href="index.html#beranda">Beranda</a><a href="index.html#tentang">Tujuan</a><a href="index.html#petunjuk">Petunjuk</a><a class="active" href="#profil-pengembang">Profil Pengembang</a></nav>
+  </header>
+  <main>
+    <section class="profile-hero wrap" id="profil-pengembang">
+      <div class="eyebrow">PANCANOVA TEAM · UNIVERSITAS NEGERI MALANG</div>
+      <h1>Profil <em>Pengembang</em></h1>
+      <p>Website ini dikembangkan oleh PANCANOVA Team, mahasiswa Bimbingan dan Konseling angkatan 2025.</p>
+      <span class="hero-star" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="institution wrap reveal" aria-label="Identitas institusi">
+      <div class="institution-mark"><img src="assets/logo-um.png" alt="Logo Universitas Negeri Malang"></div>
+      <div class="institution-lines"><span>Program Studi Bimbingan dan Konseling</span><span>Fakultas Ilmu Pendidikan</span><span>Universitas Negeri Malang</span></div>
+    </section>
+
+    <section class="group-photo wrap reveal" aria-label="Ruang foto bersama">
+      <div class="group-photo-frame"><img class="group-photo-image" src="assets/foto-bersama.jpg" alt="Foto bersama dosen pengampu dan anggota kelompok PANCANOVA"></div>
+      <div class="group-photo-copy"><h2>PANCANOVA TEAM</h2></div>
+    </section>
+
+    <section class="team-section wrap" aria-labelledby="dosen-title">
+      <div class="section-heading reveal"><h2 id="dosen-title">Dosen Pengampu</h2></div>
+      <div class="people-grid faculty-grid" id="facultyGrid"></div>
+    </section>
+
+    <section class="team-section wrap" aria-labelledby="mentor-title">
+      <div class="section-heading reveal"><h2 id="mentor-title">Mentor</h2></div>
+      <div class="people-grid mentor-grid" id="mentorGrid"></div>
+    </section>
+
+    <section class="team-section wrap" aria-labelledby="members-title">
+      <div class="section-heading reveal"><h2 id="members-title">Anggota Kelompok</h2></div>
+      <div class="people-grid member-grid" id="memberGrid"></div>
+    </section>
+
+    <div class="back-home-wrap"><a class="back-home" href="index.html"><span aria-hidden="true">←</span> Kembali ke Beranda</a></div>
+  </main>
+  <footer><div class="wrap"><span class="credit">Created by PANCANOVA Team - Universitas Negeri Malang</span><span class="copyright">Copyright 2026</span></div></footer>
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas"><span class="back-top-label">Ke atas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <script>
+    const people = [
+      { group:'dosen', name:'Prof. Dr. Hj. Nur Hidayah, M.Pd.', role:'Dosen Pengampu', note:'Dosen Program Studi Bimbingan dan Konseling', initials:'NH', photo:'assets/prof-nur-hidayah.jpg', email:'nur.hidayah.fip@um.ac.id', details:[['Nama','Prof. Nur Hidayah, M. Pd.'],['NIP','195908171983032001'],['Lahir','Gresik, 17 Agustus 1959'],['Email','nur.hidayah.fip@um.ac.id'],['Motto','Be Your Self']] },
+      { group:'mentor', name:'Abi Fa’izzarahman Prabawa, M.Pd.', role:'Mentor', note:'Mahasiswa S3 Bimbingan dan Konseling', initials:'AP', photo:'assets/abi-faizzarahman.jpg', details:[['Nama','Abi Fa’izzarahman Prabawa, M.Pd.'],['NIM','240111903623'],['Lahir','Tulungagung, 04 Januari 1993'],['Motto','Be Your Self'],['Email','abiprabawa@uinsalatiga.ac.id']] },
+      { group:'mentor', name:'Sukma Ayu Putri Titah Dewi, S.Pd., S.H.', role:'Mentor', note:'Mahasiswa S2 Bimbingan dan Konseling', initials:'SD', photo:'assets/sukma-ayu.jpg', details:[['Nama','Sukma Ayu Putri Titah Dewi, S.Pd., S.H.'],['TTL','Malang, 07 Mei 2003'],['Motto','Have courage and be kind'],['Email','sukma.ayu.2501118@students.um.ac.id']] },
+      { group:'mentor', name:'Awalia Rahma, S.Pd.', role:'Mentor', note:'Mahasiswa S2 Bimbingan dan Konseling', initials:'AR', photo:'assets/awalia-rahma.jpg', details:[['Nama','Awalia Rahma, S.Pd.'],['NIM','250111830849'],['Lahir','Toli-toli, 23 Agustus 2003'],['Motto','Just do it'],['Email','awalia.rahma.2501118@students.um.ac.id']] },
+      { group:'mentor', name:'Annisau Qonitaturrohmah, S.Pd.', role:'Mentor', note:'Mahasiswa S2 Bimbingan dan Konseling', initials:'AQ', photo:'assets/annisau-qonitaturrohmah.jpg', details:[['Nama','Annisau Qonitaturrohmah, S.Pd.'],['NIM','250111830674'],['Lahir','Ponorogo, 20 Juni 2002'],['Motto','Do what your love, Love what you do'],['Email','annisauqonita@gmail.com']] },
+      { group:'member', name:'Asir Wanda Rahmadhani', role:'Anggota', note:'Mahasiswa S1 Bimbingan dan Konseling 2025', initials:'AW', photo:'assets/asir-wanda-rahmadhani.jpg', details:[['Nama','Asir Wanda Rahmadhani'],['NIM','250111602422'],['TTL','Tulungagung, 27 September 2006'],['Motto','Never lose yourself while finding your way.'],['Email','asir.wanda.2501116@students.um.ac.id']] },
+      { group:'member', name:'Indana Kayara Yuska', role:'Anggota', note:'Mahasiswa S1 Bimbingan dan Konseling 2025', initials:'IK', photo:'assets/indana-kayara-yuska.jpg', details:[['Nama','Indana Kayara Yuska'],['NIM','250111603097'],['TTL','Mempawah, 15 Maret 2007'],['Motto','You only live once'],['Email','indana.kayara.2501116@students.um.ac.id']] },
+      { group:'member', name:'Najwa Maulina', role:'Anggota', note:'Mahasiswa S1 Bimbingan dan Konseling 2025', initials:'NM', photo:'assets/najwa-maulina.jpg', details:[['Nama','Najwa Maulina'],['NIM','250111624304'],['TTL','Malang, 14 Februari 2026'],['Motto','Mekarlah dimanapun tumbuhnya'],['Email','najwa.maulina.2501116@students.um.ac.id']] },
+      { group:'member', name:'Raihannun Aulia Rohmah', role:'Anggota', note:'Mahasiswa S1 Bimbingan dan Konseling 2025', initials:'RA', photo:'assets/raihannun-aulia-rohmah.jpg', details:[['Nama','Raihannun Aulia Rohmah'],['NIM','250111621229'],['TTL','Malang, 6 Maret 2007'],['Motto','In my own season.'],['Email','raihannun.aulia.2501116@students.um.ac.id']] },
+      { group:'member', name:'Resya Arlingga Bayu Sena Pamungkas', role:'Anggota', note:'Mahasiswa S1 Bimbingan dan Konseling 2025', initials:'RB', photo:'assets/resya-arlingga.jpg', details:[['Nama','Resya Arlingga Bayu Sena Pamungkas'],['NIM','250111617492'],['TTL','Jakarta, 31 Januari 2007'],['Motto','Apa yang sudah ditakar tidak akan tertukar.'],['Email','resya.arlingga.2501116@students.um.ac.id']] }
+    ];
+
+    function renderPerson(person, index) {
+      const card = document.createElement('article');
+      const featured = person.group === 'dosen';
+      card.className = `person-card reveal${featured ? ' featured' : ''}${person.group === 'member' ? ' member-card' : ''}`;
+      card.style.setProperty('--reveal-delay', `${Math.min(index * 55, 220)}ms`);
+      const photo = person.photo
+        ? `<div class="person-avatar"><img src="${person.photo}" alt="${person.name}"></div>`
+        : `<div class="person-avatar" role="img" aria-label="Placeholder foto ${person.name}">${person.initials}</div>`;
+      const email = person.email
+        ? `<a class="email-link" href="mailto:${person.email}" aria-label="Kirim email kepada ${person.name}" title="Kirim email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>`
+        : '';
+      const details = person.details
+        ? `<details class="person-dropdown"><summary>Data Lengkap</summary><dl>${person.details.map(([label,value]) => `<dt>${label}</dt><dd>${label === 'Email' ? `<a href="mailto:${value}">${value}</a>` : value}</dd>`).join('')}</dl></details>`
+        : '';
+      card.innerHTML = `${photo}<div class="person-info"><h3>${person.name}</h3><span class="role-pill">${person.role}</span><p class="person-note">${person.note}</p>${email}${details}</div>`;
+      return card;
+    }
+
+    const groups = [
+      ['dosen', 'facultyGrid'],
+      ['mentor', 'mentorGrid'],
+      ['member', 'memberGrid']
+    ];
+    groups.forEach(([group, containerId]) => {
+      const container = document.getElementById(containerId);
+      people.filter(person => person.group === group).forEach((person, index) => container.append(renderPerson(person, index)));
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:.08 });
+      document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
+    } else {
+      document.querySelectorAll('.reveal').forEach(item => item.classList.add('in-view'));
+    }
+
+    const backTop = document.getElementById('backTop');
+    const blockedBy = new Set();
+    const updateBackTop = () => backTop.classList.toggle('visible', window.scrollY > 400 && blockedBy.size === 0);
+    backTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:reduceMotion ? 'auto' : 'smooth' }));
+    if ('IntersectionObserver' in window) {
+      const backTopObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) blockedBy.add(entry.target.className);
+          else blockedBy.delete(entry.target.className);
+        });
+        updateBackTop();
+      }, { threshold:.01 });
+      document.querySelectorAll('.faculty-grid, .back-home-wrap').forEach(item => backTopObserver.observe(item));
+    }
+    window.addEventListener('scroll', updateBackTop, { passive:true });
+    updateBackTop();
+  </script>
+</body>
+</html>

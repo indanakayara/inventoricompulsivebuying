@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Inventori Compulsive Buying | PANCANOVA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { --paper:#f5f4ef; --ink:#171714; --blue:#4e60f5; --lime:#caff59; --lilac:#ca82f5; --sky:#c4edf5; --muted:#55554e; --wa:#1b9a60; }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:95px }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; overflow-x:hidden }
+    a { color:inherit }
+    button,input,summary { font:inherit }
+    .wrap { width:min(1180px, calc(100% - 48px)); margin-inline:auto }
+    .site-header { position:sticky; top:0; z-index:10; height:78px; display:flex; align-items:center; justify-content:space-between; padding:0 max(24px,calc((100vw - 1180px)/2)); background:rgba(245,244,239,.84); border-bottom:1px solid rgba(23,23,20,.07); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
+    .brand { display:flex; align-items:center; gap:11px; font-family:Manrope,sans-serif; font-size:17px; font-weight:800; letter-spacing:-.7px; text-decoration:none; white-space:nowrap }
+    .brand-logo { display:block; width:40px; height:40px; flex:none; object-fit:contain; border-radius:50% }
+    nav { display:flex; gap:7px; align-items:center }
+    nav a { padding:10px 14px; text-decoration:none; font-weight:700; font-size:16px; border-radius:99px; transition:background .2s,color .2s }
+    nav a:hover, nav a.active { background:var(--blue); color:white }
+    .hero { position:relative; min-height:610px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; padding:44px 0 68px }
+    .hero-copy { position:relative; z-index:1; padding:20px 0 }
+    .hero-copy.reveal { transition-delay:80ms }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; background:var(--lime); padding:9px 15px; border-radius:99px; font-size:16px; font-weight:800; transform:rotate(-2deg); margin-bottom:20px }
+    h1 { font-family:Manrope,sans-serif; font-size:clamp(43px,5.6vw,76px); line-height:.98; letter-spacing:-.082em; max-width:740px; margin:0 0 15px; font-weight:800 }
+    h1 em { display:block; color:var(--blue); font-style:italic }
+    .hero-subtitle { font-size:18px; font-weight:800; margin:0 0 11px }
+    .hero-copy p { max-width:570px; font-size:17px; line-height:1.6; margin:0; color:#45453f }
+    .secondary-link { display:inline-flex; align-items:center; gap:8px; color:var(--blue); font-size:16px; font-weight:800; text-decoration:none; border-bottom:2px solid var(--lime); padding:5px 0; transition:gap .2s }
+    .secondary-link:hover { gap:13px }
+    .hero-art { min-height:440px; position:relative; display:grid; place-items:center }
+    .hero-art.reveal { transition-delay:180ms }
+    .orbit { position:absolute; width:360px; height:360px; border:2px solid var(--blue); border-radius:44% 56% 52% 48%; transform:rotate(18deg) }
+    .orbit:before { content:''; position:absolute; inset:15px -8px -7px 14px; border:1px solid var(--lime); border-radius:55% 45% 41% 59%; transform:rotate(-25deg) }
+    .sticker { position:absolute; z-index:2; display:grid; place-items:center }
+    .sticker.sun { top:30px; right:16px; width:78px; height:78px; background:var(--lime); clip-path:polygon(50% 0,61% 31%,89% 11%,74% 41%,100% 50%,70% 61%,90% 89%,59% 74%,50% 100%,39% 69%,11% 90%,27% 59%,0 50%,30% 39%,10% 11%,41% 27%); transform:rotate(10deg); font-size:26px }
+    .sticker.bubble { left:4px; bottom:24px; width:64px; height:64px; background:var(--lilac); border-radius:50%; color:white; font-size:26px }
+    .art-tiktok { position:relative; z-index:1; width:min(300px,75%); transform:rotate(-4deg); filter:drop-shadow(10px 15px 0 rgba(23,23,20,.13)); animation:float-a 6.5s ease-in-out infinite }
+    .art-shopper { position:absolute; z-index:2; width:185px; right:-4px; bottom:34px; transform:rotate(5deg); filter:drop-shadow(4px 9px 0 rgba(23,23,20,.1)); animation:float-b 7.4s ease-in-out infinite }
+    @keyframes float-a { 0%,100% { translate:0 0 } 50% { translate:0 -8px } }
+    @keyframes float-b { 0%,100% { translate:0 0 } 50% { translate:0 7px } }
+    .shape { position:absolute; pointer-events:none }
+    .shape.s1 { width:145px; height:110px; background:var(--sky); border-radius:0 0 50px 20px; top:78px; right:-30px; transform:rotate(-12deg); opacity:.8 }
+    .shape.s2 { width:105px; height:105px; border-radius:50%; background:var(--lilac); left:-77px; top:130px }
+    .shape.s2:after { content:''; position:absolute; width:95px; height:95px; border-radius:50%; background:var(--paper); left:44px; top:-9px }
+    .section { padding:70px 0 72px }
+    .section-head { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:28px }
+    .section-head h2 { font:800 clamp(34px,4.5vw,54px)/1 Manrope,sans-serif; letter-spacing:-.07em; margin:0; max-width:510px }
+    .section-head p { max-width:450px; margin:0; color:var(--muted); line-height:1.6; font-size:17px }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+    .info-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .info-card { position:relative; overflow:hidden; min-height:246px; padding:28px; border-radius:27px; background:white; transition:transform .25s,box-shadow .25s }
+    .info-card:hover,.step-card:hover,.faq-item:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(23,23,20,.09) }
+    .info-card.blue { color:white; background:var(--blue) }
+    .number { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--lime); color:var(--ink); font-weight:800; margin-bottom:24px }
+    .info-card h3 { position:relative; font:800 24px Manrope,sans-serif; margin:0 0 11px; letter-spacing:-1px }
+    .info-card p { position:relative; margin:0; max-width:490px; font-size:16px; line-height:1.65; opacity:.92 }
+    .deco-circle { position:absolute; width:105px; height:105px; right:-22px; top:-25px; border:2px solid var(--lime); border-radius:50% }
+    .blue .deco-circle { border-color:rgba(255,255,255,.55); width:130px; height:130px; right:-30px; top:auto; bottom:-42px }
+    .benefit-points { position:relative; display:grid; gap:17px; margin-top:4px }
+    .benefit { display:grid; grid-template-columns:33px 1fr; gap:12px; align-items:start }
+    .benefit .benefit-icon { width:31px; height:31px; display:grid; place-items:center; line-height:1; text-align:center; border-radius:50%; background:var(--lime); color:var(--ink); font-weight:800 }
+    .benefit strong { display:block; font-size:16px; line-height:1.35; margin:0 0 3px }
+    .benefit span { display:block; font-size:16px; line-height:1.55; opacity:.92 }
+    .instruction-section { padding:0 0 72px; scroll-margin-top:92px }
+    .instruction-panel { background:white; border-radius:29px; padding:34px; box-shadow:0 7px 24px rgba(23,23,20,.045) }
+    .instruction-panel h2 { font:800 clamp(30px,4vw,43px)/1.05 Manrope,sans-serif; letter-spacing:-.065em; margin:0 0 15px }
+    .instruction-intro { font-size:17px; line-height:1.7; color:#44443e; max-width:1000px; margin:0 0 28px }
+    .step-columns { display:grid; grid-template-columns:1fr 1fr; gap:35px }
+    .step-column { display:grid; align-content:start }
+    .step { display:grid; grid-template-columns:42px 1fr; gap:15px; position:relative; padding:0 0 22px }
+    .step:not(:last-child):before { content:''; position:absolute; top:39px; bottom:2px; left:19px; border-left:2px dashed #aeb0a5 }
+    .step-num { position:relative; z-index:1; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-weight:800 }
+    .step p { font-size:16px; line-height:1.55; margin:6px 0 0; color:#3d3d37 }
+    .privacy-note { display:grid; grid-template-columns:34px 1fr; align-items:center; gap:12px; background:#f0f1e9; border-radius:17px; padding:15px 17px; margin-top:7px; font-size:16px; line-height:1.55; color:#35352f }
+    .privacy-icon { width:33px; height:33px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-size:17px }
+    .consent-wrap { padding:0 0 57px; scroll-margin-top:100px }
+    .read-gate { display:grid; grid-template-columns:1fr auto; align-items:center; gap:18px; background:#e8e8df; border:2px solid transparent; border-radius:22px; padding:21px 23px }
+    .read-gate:focus-within { border-color:var(--blue) }
+    .gate-copy { display:grid; justify-items:start; gap:12px; line-height:1.5; font-weight:600; font-size:16px }
+    .consent-text { max-width:760px }
+    .check-line { display:inline-flex; align-items:center; gap:10px; min-height:28px; font-weight:700; cursor:pointer }
+    .check-line input { width:22px; height:22px; accent-color:var(--blue); margin:0; cursor:pointer }
+    .check-line input:disabled { opacity:.45; cursor:not-allowed }
+    .check-line:has(input:disabled) { opacity:.58; cursor:not-allowed }
+    .cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; color:white; background:var(--blue); border:0; border-radius:99px; padding:12px 16px 12px 21px; text-decoration:none; cursor:pointer; font:700 16px 'DM Sans',sans-serif; box-shadow:0 6px 0 #2537c9; transition:background .25s,transform .2s,box-shadow .2s; white-space:nowrap }
+    .cta:hover:not(:disabled) { transform:translateY(3px); box-shadow:0 3px 0 #2537c9 }
+    .cta:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid #171714; outline-offset:4px }
+    .cta:disabled { color:#f7f7f7; background:#92939e; box-shadow:0 5px 0 #747580; cursor:not-allowed }
+    .cta .arrow { display:grid; place-items:center; width:27px; height:27px; background:var(--lime); color:var(--ink); border-radius:50%; font-size:17px }
+    .gate-actions { display:grid; justify-items:end; gap:10px }
+    .helper { font-size:14px; color:#5d5d56; font-weight:500 }
+    .helper[hidden] { display:none }
+    .form-section { display:none; padding:0 0 75px; scroll-margin-top:95px }
+    .form-section.wrap { width:min(1360px, calc(100% - 48px)) }
+    .form-section.open { display:block; animation:rise .45s ease both }
+    @keyframes rise { from { opacity:0; transform:translateY(15px) } to { opacity:1; transform:translateY(0) } }
+    .form-shell { border-radius:30px; overflow:hidden; background:white; border:2px solid var(--ink); box-shadow:10px 12px 0 var(--lime) }
+    .form-top { min-height:92px; background:var(--blue); color:white; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 26px }
+    .form-top h2 { font:800 25px Manrope,sans-serif; letter-spacing:-1px; margin:0 0 4px }
+    .form-top p { margin:0; font-size:16px; opacity:.9 }
+    .close-form { border:0; width:42px; height:42px; border-radius:50%; background:var(--lime); color:var(--ink); cursor:pointer; font-size:24px; font-weight:700 }
+    iframe { display:block; width:100%; height:1100px; border:0; background:white }
+    .embed-help { text-align:center; padding:15px 18px 20px; font-size:16px; line-height:1.5; color:#414139; background:#f0f1e9 }
+    .embed-help a { color:var(--blue); font-weight:800; text-underline-offset:3px }
+    .faq-section { padding:0 0 76px }
+    .faq-section h2 { font:800 clamp(32px,4vw,46px)/1.05 Manrope,sans-serif; letter-spacing:-.065em; margin:0 0 23px }
+    .faq-list { display:grid; gap:12px }
+    .faq-item { background:white; border-radius:18px; padding:0 21px; transition:transform .25s,box-shadow .25s }
+    .faq-item summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; font-size:17px; font-weight:800 }
+    .faq-item summary::-webkit-details-marker { display:none }
+    .faq-item summary:after { content:'+'; display:grid; place-items:center; width:29px; height:29px; flex:none; border-radius:50%; background:var(--lime); font-size:21px; line-height:1 }
+    .faq-item[open] summary:after { content:'−' }
+    .faq-answer { font-size:16px; line-height:1.6; color:#4d4d47; padding:0 44px 19px 0; margin:0 }
+    .contact-links { display:flex; flex-wrap:wrap; gap:11px; margin-top:12px }
+    .wa-link { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; color:#fff; background:var(--wa); border-radius:99px; text-decoration:none; font-size:15px; font-weight:800; transition:transform .2s,box-shadow .2s }
+    .wa-link:hover { transform:translateY(-2px); box-shadow:0 5px 12px rgba(27,154,96,.25) }
+    .wa-link svg { width:19px; height:19px; fill:currentColor }
+    footer { background:var(--ink); color:white; padding:20px 0; font-size:14px }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; align-items:center }
+    footer .credit { font-weight:700 }
+    footer .copyright { opacity:.72 }
+    .back-top { position:fixed; z-index:8; right:calc(24px + env(safe-area-inset-right)); bottom:calc(24px + env(safe-area-inset-bottom)); display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:11px 17px; border:0; border-radius:99px; background:var(--lime); color:var(--ink); font-size:16px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:0 5px 18px rgba(23,23,20,.18); opacity:0; visibility:hidden; pointer-events:none; transform:translateY(12px); transition:opacity .25s ease,transform .25s ease,visibility .25s }
+    .back-top.visible { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) }
+    .back-top svg { width:19px; height:19px; stroke:currentColor; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .back-top:hover { transform:translateY(-2px); box-shadow:0 8px 21px rgba(23,23,20,.2) }
+    .reveal { opacity:0; transform:translateY(14px); transition:opacity .5s ease,transform .5s ease }
+    .reveal.in-view { opacity:1; transform:translateY(0) }
+    .hero-copy.reveal { transition-delay:80ms }
+    .hero-art.reveal { transition-delay:180ms }
+    @media(max-width:900px) {
+      .info-grid.three { grid-template-columns:1fr 1fr }
+      .info-grid.three .info-card:last-child { grid-column:1 / -1 }
+      .hero { grid-template-columns:1.08fr .92fr }
+      .orbit { width:310px; height:310px }
+      .art-shopper { width:155px }
+    }
+    @media(max-width:760px) {
+      .wrap { width:min(100% - 32px, 560px) }
+      .form-section.wrap { width:min(100% - 32px, 560px) }
+      .site-header { height:auto; min-height:70px; flex-wrap:wrap; row-gap:5px; padding:9px 16px }
+      .brand { font-size:14px; gap:8px }
+      .brand-logo { width:34px; height:34px }
+      nav { width:100%; justify-content:center; flex-wrap:wrap; gap:1px }
+      nav a { padding:8px 9px; font-size:14px }
+      .hero { min-height:auto; grid-template-columns:1fr; padding:42px 0 44px }
+      .hero-copy { padding:0 }
+      h1 { font-size:clamp(41px,10vw,61px); max-width:620px }
+      .hero-subtitle { font-size:17px }
+      .hero-copy p { font-size:16px }
+      .hero-art { min-height:330px; margin-top:11px }
+      .orbit { width:275px; height:275px }
+      .art-tiktok { width:230px }
+      .art-shopper { width:137px; right:4px; bottom:15px }
+      .sticker.sun { right:5px; top:4px }
+      .sticker.bubble { left:0; bottom:6px }
+      .section { padding:46px 0 54px }
+      .section-head { display:block }
+      .section-head p { margin-top:14px }
+      .info-grid,.info-grid.three { grid-template-columns:1fr }
+      .info-grid.three .info-card:last-child { grid-column:auto }
+      .info-card { min-height:0; padding:24px }
+      .number { margin-bottom:21px }
+      .instruction-section { padding-bottom:54px }
+      .instruction-panel { padding:25px 21px; border-radius:23px }
+      .instruction-intro { font-size:16px }
+      .step-columns { grid-template-columns:1fr; gap:0 }
+      .read-gate { grid-template-columns:1fr; padding:18px }
+      .gate-actions { justify-items:stretch }
+      .gate-actions .cta { width:100%; justify-content:space-between }
+      .consent-wrap { padding-bottom:48px }
+      .form-section { padding-bottom:58px }
+      .embed-help { padding:13px 16px 17px }
+      .form-top { padding:17px 18px }
+      .form-top h2 { font-size:20px }
+      iframe { height:78vh; min-height:650px }
+      .faq-section { padding-bottom:55px }
+      .faq-item { padding:0 16px }
+      .faq-item summary { font-size:16px; min-height:62px }
+      .faq-answer { padding-right:0 }
+      .contact-links { align-items:flex-start; flex-direction:column }
+      footer .wrap { display:flex; flex-direction:column; align-items:flex-start; line-height:1.9 }
+      footer .wrap { flex-direction:row; justify-content:space-between; gap:12px }
+      .back-top { right:calc(24px + env(safe-area-inset-right)); bottom:calc(24px + env(safe-area-inset-bottom)); width:50px; height:50px; min-height:50px; padding:0 }
+      .back-top-label { display:none }
+    }
+    @media(max-width:390px) {
+      .site-header { padding-inline:10px }
+      .brand { font-size:13px }
+      nav a { padding:7px; font-size:13px }
+      footer .wrap { align-items:center }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important }
+      .reveal { opacity:1; transform:none }
+    }
+  </style>
+</head>
+<body id="atas">
+  <div class="shape s1" aria-hidden="true"></div><div class="shape s2" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#beranda"><img class="brand-logo" src="assets/logo-um.png" alt=""> Universitas Negeri Malang</a>
+    <nav aria-label="Navigasi utama">
+      <a class="active" href="#beranda">Beranda</a>
+      <a href="#tentang">Tujuan</a>
+      <a href="#petunjuk">Petunjuk</a>
+      <a href="profil.html">Profil Pengembang</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="beranda">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span aria-hidden="true">✦</span> Inventori Asesmen</div>
+        <h1>Inventori <em>Compulsive Buying</em> terhadap Penggunaan TikTok Shop pada Siswa SMA</h1>
+        <div class="hero-subtitle">Platform pengisian inventori daring untuk siswa SMA.</div>
+        <p>Yuk, kenali kebiasaan belanjamu di TikTok Shop lewat inventori singkat ini. Tidak ada jawaban benar atau salah, cukup jawab sesuai pengalamanmu sehari-hari.</p>
+        <a class="secondary-link" href="#tentang">Mulai dari sini <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art reveal" aria-label="Ilustrasi TikTok Shop dan aktivitas berbelanja">
+        <div class="orbit" aria-hidden="true"></div>
+        <img class="art-tiktok" src="assets/tiktok-shop.png" alt="Ikon TikTok Shop">
+        <img class="art-shopper" src="assets/shopper-phone.png" alt="Ilustrasi berbelanja melalui ponsel">
+        <div class="sticker sun" aria-hidden="true">✦</div><div class="sticker bubble" aria-hidden="true">✳</div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="tentang">
+      <div class="section-head reveal">
+        <h2>Sebelum mulai,<br>baca dulu ya!</h2>
+        <p>Kenali dulu definisi, tujuan, dan manfaat inventori ini. Setelah itu, ikuti petunjuk penggunaan website untuk mengisi inventori.</p>
+      </div>
+      <div class="info-grid three">
+        <article class="info-card reveal" data-read-part="definition">
+          <div class="number">01</div><div class="deco-circle" aria-hidden="true"></div>
+          <h3>Definisi</h3>
+          <p><em>Compulsive buying</em> adalah kecenderungan membeli secara berulang dan sulit dikendalikan, meskipun barang yang dibeli tidak selalu dibutuhkan. Inventori ini berfokus pada kecenderungan tersebut dalam penggunaan TikTok Shop pada siswa SMA.</p>
+        </article>
+        <article class="info-card blue reveal" id="tujuan" data-read-part="purpose">
+          <div class="number">02</div><div class="deco-circle" aria-hidden="true"></div>
+          <h3>Tujuan</h3>
+          <p>Inventori ini bertujuan memperoleh gambaran mengenai kecenderungan <em>compulsive buying</em> dalam penggunaan TikTok Shop pada siswa SMA. Hasil pengisian digunakan sebagai informasi awal dalam layanan Bimbingan dan Konseling.</p>
+        </article>
+        <article class="info-card blue reveal" data-read-part="benefit">
+          <div class="number">03</div><div class="deco-circle" aria-hidden="true"></div>
+          <h3>Manfaat</h3>
+          <div class="benefit-points">
+            <div class="benefit"><span class="benefit-icon" aria-hidden="true">✦</span><div><strong>Bagi siswa</strong><span>Membantu kamu mengenali dan merefleksikan kebiasaan berbelanja di TikTok Shop.</span></div></div>
+            <div class="benefit"><span class="benefit-icon" aria-hidden="true">✳</span><div><strong>Bagi guru BK, konselor, dan mahasiswa BK</strong><span>Menjadi informasi awal untuk merancang layanan bimbingan dan konseling yang sesuai dengan kebutuhan siswa.</span></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="instruction-section wrap" id="petunjuk">
+      <div class="instruction-panel reveal" data-read-part="instructions">
+        <h2>Petunjuk penggunaan website</h2>
+        <p class="instruction-intro"><em>Website</em> ini adalah platform pengisian Inventori <em>Compulsive Buying</em> terhadap Penggunaan TikTok Shop untuk siswa SMA. Kamu dapat mengisi inventori secara daring melalui <em>website</em> ini, kapan saja dan di mana saja. <em>Website</em> ini dikembangkan oleh PANCANOVA Team, Universitas Negeri Malang. <a href="profil.html">Kenali pengembang</a></p>
+        <div class="step-columns">
+          <div class="step-column">
+            <div class="step"><span class="step-num">1</span><p>Baca informasi pada halaman website, meliputi definisi, tujuan, dan manfaat inventori.</p></div>
+            <div class="step"><span class="step-num">2</span><p>Baca petunjuk penggunaan website sebelum memulai pengisian inventori.</p></div>
+            <div class="step"><span class="step-num">3</span><p>Centang kotak “Saya Bersedia” sebagai tanda kesediaan mengikuti pengisian inventori.</p></div>
+            <div class="step"><span class="step-num">4</span><p>Klik tombol “Lanjut Isi Inventori” untuk membuka formulir Google Forms.</p></div>
+          </div>
+          <div class="step-column">
+            <div class="step"><span class="step-num">5</span><p>Lengkapi identitas diri pada kolom yang tersedia di formulir.</p></div>
+            <div class="step"><span class="step-num">6</span><p>Baca petunjuk pengisian, kemudian pilih satu jawaban pada setiap pernyataan sesuai kondisi dan pengalaman diri.</p></div>
+            <div class="step"><span class="step-num">7</span><p>Setelah menjawab seluruh pernyataan, lanjutkan ke halaman terakhir yang berisi ucapan terima kasih, kemudian klik tombol “Kirim” untuk menyelesaikan pengisian inventori.</p></div>
+          </div>
+        </div>
+        <div class="privacy-note"><span class="privacy-icon" aria-hidden="true">🔒</span><span>Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan BK dan kajian akademik.</span></div>
+      </div>
+    </section>
+
+    <section class="consent-wrap wrap" id="persetujuan">
+      <div class="read-gate reveal locked" id="readGate">
+        <label class="gate-copy">
+          <span class="consent-text">Saya telah membaca informasi di atas dan bersedia mengisi inventori ini secara sukarela dengan jawaban yang sesuai pengalaman saya.</span>
+          <span class="check-line"><input type="checkbox" id="readConfirm" aria-label="Saya telah membaca informasi di atas dan bersedia mengisi inventori ini secara sukarela dengan jawaban yang sesuai pengalaman saya." disabled><span>Saya Bersedia</span></span>
+          <span class="helper" id="gateHelper">Baca informasi di atas sampai selesai untuk melanjutkan.</span>
+        </label>
+        <div class="gate-actions">
+          <button class="cta" id="openForm" disabled><span>Lanjut Isi Inventori</span><span class="arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section wrap" id="formSection" aria-hidden="true">
+      <div class="form-shell">
+        <div class="form-top"><div><h2>Inventori Compulsive Buying</h2><p>Jawab pernyataan inventori sesuai pengalaman belanjamu di TikTok Shop.</p></div><button class="close-form" id="closeForm" aria-label="Tutup formulir">×</button></div>
+        <iframe title="Formulir Inventori Compulsive Buying" src="https://forms.gle/pn2V3egxf2qLM2Qu5" loading="lazy" allow="fullscreen"></iframe>
+        <div class="embed-help">Jika formulir tidak tampil, <a href="https://forms.gle/pn2V3egxf2qLM2Qu5" target="_blank" rel="noopener">buka formulir di tab baru ↗</a>.</div>
+      </div>
+    </section>
+
+    <section class="faq-section wrap" id="faq">
+      <h2 class="reveal">Pertanyaan yang sering muncul</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal"><summary>Apakah ini tes yang dinilai?</summary><p class="faq-answer">Bukan. Tidak ada jawaban benar atau salah, dan ini bukan penilaian nilai pelajaran.</p></details>
+        <details class="faq-item reveal"><summary>Apakah jawabanku akan dilihat teman atau guru kelas?</summary><p class="faq-answer">Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan BK dan kajian akademik.</p></details>
+        <details class="faq-item reveal"><summary>Berapa lama pengisian inventorinya?</summary><p class="faq-answer">Sekitar 10 sampai 15 menit.</p></details>
+        <details class="faq-item reveal">
+          <summary>Bagaimana kalau ada kendala saat mengisi?</summary>
+          <div class="faq-answer">
+            <p>Hubungi kami lewat WhatsApp.</p>
+            <div class="contact-links">
+              <a class="wa-link" href="https://wa.me/6281351132651" target="_blank" rel="noopener" aria-label="Hubungi Indana lewat WhatsApp">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.8L1 31l7.4-1.9A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.4 1.1 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.4Zm6.8-9.3c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.3 1.4 3.8 1.6 4.1c.2.3 2.8 4.3 6.8 6 .9.4 1.6.6 2.1.7.9.3 1.8.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5Z"/></svg>
+                Indana
+              </a>
+              <a class="wa-link" href="https://wa.me/6281252454052" target="_blank" rel="noopener" aria-label="Hubungi Najwa lewat WhatsApp">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.8L1 31l7.4-1.9A15.2 15.2 0 1 0 16 .8Zm0 27.6a12.4 12.4 0 0 1-6.3-1.7l-.5-.3-4.4 1.1 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.4Zm6.8-9.3c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.3 1.4 3.8 1.6 4.1c.2.3 2.8 4.3 6.8 6 .9.4 1.6.6 2.1.7.9.3 1.8.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5Z"/></svg>
+                Najwa
+              </a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span class="credit">Created by PANCANOVA Team - Universitas Negeri Malang</span><span class="copyright">Copyright 2026</span></div></footer>
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas"><span class="back-top-label">Ke atas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <script>
+    const formSection = document.getElementById('formSection');
+    const consent = document.getElementById('readConfirm');
+    const openButton = document.getElementById('openForm');
+    const helper = document.getElementById('gateHelper');
+    const readGate = document.getElementById('readGate');
+    const requiredParts = ['definition', 'purpose', 'benefit', 'instructions'];
+    const seenParts = new Set();
+
+    function updateGateState() {
+      const unlocked = requiredParts.every(part => seenParts.has(part));
+      consent.disabled = !unlocked;
+      readGate.classList.toggle('locked', !unlocked);
+      helper.hidden = consent.checked;
+      helper.textContent = unlocked
+        ? 'Centang kotak untuk melanjutkan.'
+        : 'Baca informasi di atas sampai selesai untuk melanjutkan.';
+      openButton.disabled = !unlocked || !consent.checked;
+      if (!consent.checked) {
+        formSection.classList.remove('open');
+        formSection.setAttribute('aria-hidden', 'true');
+      }
+    }
+    consent.addEventListener('change', updateGateState);
+    updateGateState();
+
+    if ('IntersectionObserver' in window) {
+      const gateObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            seenParts.add(entry.target.dataset.readPart);
+            gateObserver.unobserve(entry.target);
+          }
+        });
+        updateGateState();
+      }, { threshold:.05 });
+      document.querySelectorAll('[data-read-part]').forEach(part => gateObserver.observe(part));
+    } else {
+      requiredParts.forEach(part => seenParts.add(part));
+      updateGateState();
+    }
+
+    openButton.addEventListener('click', () => {
+      if (!consent.checked || consent.disabled) return;
+      formSection.classList.add('open');
+      formSection.setAttribute('aria-hidden', 'false');
+      formSection.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    document.getElementById('closeForm').addEventListener('click', () => {
+      formSection.classList.remove('open');
+      formSection.setAttribute('aria-hidden', 'true');
+      openButton.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold:.12 });
+      document.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
+    } else {
+      document.querySelectorAll('.reveal').forEach(item => item.classList.add('in-view'));
+    }
+
+    const backTop = document.getElementById('backTop');
+    const blockedBy = new Set();
+    const updateBackTop = () => {
+      const controlsVisible = blockedBy.size > 0 || formSection.classList.contains('open');
+      backTop.classList.toggle('visible', window.scrollY > 400 && !controlsVisible);
+    };
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top:0, behavior:reducedMotion ? 'auto' : 'smooth' });
+    });
+    if ('IntersectionObserver' in window) {
+      const backTopObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) blockedBy.add(entry.target.id);
+          else blockedBy.delete(entry.target.id);
+        });
+        updateBackTop();
+      }, { threshold:.01 });
+      ['persetujuan', 'formSection', 'faq'].forEach(id => backTopObserver.observe(document.getElementById(id)));
+    }
+    window.addEventListener('scroll', updateBackTop, { passive:true });
+    updateBackTop();
+
+  </script>
+</body>
+</html>
