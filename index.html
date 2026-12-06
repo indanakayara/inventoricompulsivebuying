@@ -75,7 +75,8 @@
     .step-num { position:relative; z-index:1; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-weight:800 }
     .step p { font-size:16px; line-height:1.55; margin:6px 0 0; color:#3d3d37 }
     .privacy-note { display:grid; grid-template-columns:34px 1fr; align-items:center; gap:12px; background:#f0f1e9; border-radius:17px; padding:15px 17px; margin-top:7px; font-size:16px; line-height:1.55; color:#35352f }
-    .privacy-icon { width:33px; height:33px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font-size:17px }
+    .privacy-icon { width:33px; height:33px; display:grid; place-items:center; border-radius:50%; background:var(--lime); color:var(--ink) }
+    .privacy-icon svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
     .consent-wrap { padding:0 0 57px; scroll-margin-top:100px }
     .read-gate { display:grid; grid-template-columns:1fr auto; align-items:center; gap:18px; background:#e8e8df; border:2px solid transparent; border-radius:22px; padding:21px 23px }
     .read-gate:focus-within { border-color:var(--blue) }
@@ -103,9 +104,11 @@
     .form-top h2 { font:800 25px Manrope,sans-serif; letter-spacing:-1px; margin:0 0 4px }
     .form-top p { margin:0; font-size:16px; opacity:.9 }
     .close-form { border:0; width:42px; height:42px; border-radius:50%; background:var(--lime); color:var(--ink); cursor:pointer; font-size:24px; font-weight:700 }
-    iframe { display:block; width:100%; height:1100px; border:0; background:white }
+    .form-embed { height:990px; overflow:hidden; background:#eef5e0 }
+    .form-embed iframe { display:block; width:111.12%; height:1100px; border:0; background:white; transform:scale(.9); transform-origin:top left }
     .embed-help { text-align:center; padding:15px 18px 20px; font-size:16px; line-height:1.5; color:#414139; background:#f0f1e9 }
-    .embed-help a { color:var(--blue); font-weight:800; text-underline-offset:3px }
+    .embed-help a { color:var(--blue); font-weight:800; text-underline-offset:3px; white-space:nowrap }
+    .embed-help a svg { display:inline-block; width:14px; height:14px; margin-left:3px; vertical-align:-1px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
     .faq-section { padding:0 0 76px }
     .faq-section h2 { font:800 clamp(32px,4vw,46px)/1.05 Manrope,sans-serif; letter-spacing:-.065em; margin:0 0 23px }
     .faq-list { display:grid; gap:12px }
@@ -176,7 +179,8 @@
       .embed-help { padding:13px 16px 17px }
       .form-top { padding:17px 18px }
       .form-top h2 { font-size:20px }
-      iframe { height:78vh; min-height:650px }
+      .form-embed { height:max(585px,70.2vh) }
+      .form-embed iframe { height:max(650px,78vh) }
       .faq-section { padding-bottom:55px }
       .faq-item { padding:0 16px }
       .faq-item summary { font-size:16px; min-height:62px }
@@ -249,7 +253,7 @@
           <h3>Manfaat</h3>
           <div class="benefit-points">
             <div class="benefit"><span class="benefit-icon" aria-hidden="true">✦</span><div><strong>Bagi siswa</strong><span>Membantu kamu mengenali dan merefleksikan kebiasaan berbelanja di TikTok Shop.</span></div></div>
-            <div class="benefit"><span class="benefit-icon" aria-hidden="true">✦︎</span><div><strong>Bagi guru BK, konselor, dan mahasiswa BK</strong><span>Menjadi informasi awal untuk merancang layanan bimbingan dan konseling yang sesuai dengan kebutuhan siswa.</span></div></div>
+            <div class="benefit"><span class="benefit-icon" aria-hidden="true">✦︎</span><div><strong>Bagi guru dan konselor Bimbingan dan Konseling, serta mahasiswa Bimbingan dan Konseling</strong><span>Menjadi informasi awal untuk merancang layanan Bimbingan dan Konseling yang sesuai dengan kebutuhan siswa.</span></div></div>
           </div>
         </article>
       </div>
@@ -272,7 +276,7 @@
             <div class="step"><span class="step-num">7</span><p>Setelah menjawab seluruh pernyataan, lanjutkan ke halaman terakhir yang berisi ucapan terima kasih, kemudian klik tombol “Kirim” untuk menyelesaikan pengisian inventori.</p></div>
           </div>
         </div>
-        <div class="privacy-note"><span class="privacy-icon" aria-hidden="true">🔒</span><span>Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan BK dan kajian akademik.</span></div>
+        <div class="privacy-note"><span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><span>Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan Bimbingan dan Konseling serta kajian akademik.</span></div>
       </div>
     </section>
 
@@ -292,8 +296,8 @@
     <section class="form-section wrap" id="formSection" aria-hidden="true">
       <div class="form-shell">
         <div class="form-top"><div><h2>Inventori Compulsive Buying</h2><p>Jawab pernyataan inventori sesuai pengalaman belanjamu di TikTok Shop.</p></div><button class="close-form" id="closeForm" aria-label="Tutup formulir">×</button></div>
-        <iframe title="Formulir Inventori Compulsive Buying" src="https://forms.gle/pn2V3egxf2qLM2Qu5" loading="lazy" allow="fullscreen"></iframe>
-        <div class="embed-help">Jika formulir tidak tampil, <a href="https://forms.gle/pn2V3egxf2qLM2Qu5" target="_blank" rel="noopener">buka formulir di tab baru ↗</a>.</div>
+        <div class="form-embed"><iframe title="Formulir Inventori Compulsive Buying" src="https://forms.gle/pn2V3egxf2qLM2Qu5" loading="lazy" allow="fullscreen"></iframe></div>
+        <div class="embed-help">Jika formulir tidak tampil, <a href="https://forms.gle/pn2V3egxf2qLM2Qu5" target="_blank" rel="noopener">buka formulir di tab baru<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a>.</div>
       </div>
     </section>
 
@@ -301,7 +305,7 @@
       <h2 class="reveal">Pertanyaan yang sering muncul</h2>
       <div class="faq-list">
         <details class="faq-item reveal"><summary>Apakah ini tes yang dinilai?</summary><p class="faq-answer">Bukan. Tidak ada jawaban benar atau salah, dan ini bukan penilaian nilai pelajaran.</p></details>
-        <details class="faq-item reveal"><summary>Apakah jawabanku akan dilihat teman atau guru kelas?</summary><p class="faq-answer">Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan BK dan kajian akademik.</p></details>
+        <details class="faq-item reveal"><summary>Apakah jawabanku akan dilihat teman atau guru kelas?</summary><p class="faq-answer">Jawabanmu dijaga kerahasiaannya dan hanya digunakan untuk keperluan layanan Bimbingan dan Konseling serta kajian akademik.</p></details>
         <details class="faq-item reveal"><summary>Berapa lama pengisian inventorinya?</summary><p class="faq-answer">Sekitar 10 sampai 15 menit.</p></details>
         <details class="faq-item reveal">
           <summary>Bagaimana kalau ada kendala saat mengisi?</summary>
