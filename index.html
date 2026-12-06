@@ -89,7 +89,8 @@
     .cta:hover:not(:disabled) { transform:translateY(3px); box-shadow:0 3px 0 #2537c9 }
     .cta:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid #171714; outline-offset:4px }
     .cta:disabled { color:#f7f7f7; background:#92939e; box-shadow:0 5px 0 #747580; cursor:not-allowed }
-    .cta .arrow { display:grid; place-items:center; width:27px; height:27px; background:var(--lime); color:var(--ink); border-radius:50%; font-size:17px }
+    .cta .arrow { display:grid; place-items:center; width:27px; height:27px; flex:none; background:var(--lime); color:var(--ink); border-radius:50% }
+    .cta .arrow svg { display:block; width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
     .gate-actions { display:grid; justify-items:end; gap:10px }
     .helper { font-size:14px; color:#5d5d56; font-weight:500 }
     .helper[hidden] { display:none }
@@ -283,7 +284,7 @@
           <span class="helper" id="gateHelper">Baca informasi di atas sampai selesai untuk melanjutkan.</span>
         </label>
         <div class="gate-actions">
-          <button class="cta" id="openForm" disabled><span>Lanjut Isi Inventori</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="cta" id="openForm" disabled><span>Lanjut Isi Inventori</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
         </div>
       </div>
     </section>
