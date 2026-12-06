@@ -143,17 +143,17 @@
       .site-header { height:auto; min-height:70px; flex-wrap:wrap; row-gap:5px; padding:9px 16px }
       .brand { font-size:14px; gap:8px }
       .brand-logo { width:34px; height:34px }
-      nav { width:100%; justify-content:center; flex-wrap:wrap; gap:1px }
-      nav a { padding:8px 9px; font-size:14px }
+      nav { width:100%; justify-content:space-between; flex-wrap:nowrap; gap:0 }
+      nav a { padding:7px 5px; font-size:12px; white-space:nowrap }
       .hero { min-height:auto; grid-template-columns:1fr; padding:42px 0 44px }
       .hero-copy { padding:0 }
-      h1 { font-size:clamp(41px,10vw,61px); max-width:620px }
+      h1 { font-size:clamp(35px,10vw,50px); max-width:620px }
       .hero-subtitle { font-size:17px }
       .hero-copy p { font-size:16px }
-      .hero-art { min-height:330px; margin-top:11px }
-      .orbit { width:275px; height:275px }
-      .art-tiktok { width:230px }
-      .art-shopper { width:137px; right:4px; bottom:15px }
+      .hero-art { min-height:270px; margin-top:11px }
+      .orbit { width:235px; height:235px }
+      .art-tiktok { width:200px }
+      .art-shopper { width:120px; right:4px; bottom:12px }
       .sticker.sun { right:5px; top:4px }
       .sticker.bubble { left:0; bottom:6px }
       .section { padding:46px 0 54px }
@@ -189,7 +189,7 @@
     @media(max-width:390px) {
       .site-header { padding-inline:10px }
       .brand { font-size:13px }
-      nav a { padding:7px; font-size:13px }
+      nav a { padding:6px 3px; font-size:11px }
       footer .wrap { align-items:center }
     }
     @media(prefers-reduced-motion:reduce) {
@@ -223,7 +223,7 @@
         <div class="orbit" aria-hidden="true"></div>
         <img class="art-tiktok" src="tiktok-shop.png" alt="Ikon TikTok Shop">
         <img class="art-shopper" src="shopper-phone.png" alt="Ilustrasi berbelanja melalui ponsel">
-        <div class="sticker sun" aria-hidden="true">✦</div><div class="sticker bubble" aria-hidden="true">✳</div>
+        <div class="sticker sun" aria-hidden="true">✦︎</div><div class="sticker bubble" aria-hidden="true">✳︎</div>
       </div>
     </section>
 
